@@ -7,6 +7,8 @@ allowed-tools: Read, Glob, Grep, Write
 
 텍스트 설명에서 Prism DSL을 생성한다. Figma에 직접 실행하지 않으며, 결과를 `.prism` 파일로 저장한다.
 
+**사용자의 입력 언어를 감지하여, 모든 응답·질문·프롬프트를 동일한 언어로 작성한다.**
+
 ## 작업 요청
 
 $ARGUMENTS
