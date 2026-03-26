@@ -1,8 +1,7 @@
 ---
 name: generate
 description: 텍스트에서 Prism DSL 생성 (Figma 실행 없음). 게임 UI 설명을 받아 Intent → Structure → Component → DSL 변환.
-argument-hint: [UI 설명]
-allowed-tools: Read, Glob, Grep, Write
+argument-hint: "UI 설명"
 ---
 
 텍스트 설명에서 Prism DSL을 생성한다. Figma에 직접 실행하지 않으며, 결과를 `.prism` 파일로 저장한다.
