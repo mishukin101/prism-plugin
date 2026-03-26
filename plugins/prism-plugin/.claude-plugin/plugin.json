@@ -1,0 +1,8 @@
+{
+  "name": "prism-plugin",
+  "description": "텍스트에서 게임 UI Prism DSL을 생성하는 플러그인",
+  "version": "1.0.0",
+  "author": {
+    "name": "sheldon101"
+  }
+}
