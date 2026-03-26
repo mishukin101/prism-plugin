@@ -1,0 +1,29 @@
+name: diamondBase
+description: >
+  다이아몬드 배경 베이스 (120x120 다이아몬드 형태). fill이 rarity 배경색 — $rarity/common~mythic variable.
+  단독 사용하지 않고 diamondSlot의 내부 instance로 사용.
+category: data-display
+
+variants: []
+
+props:
+  fixed:
+    - name: fill
+      type: variable
+      description: rarity 배경색 ($rarity/common~mythic)
+  optional: []
+
+structure:
+  description: >
+    120x120 고정. polygon(다이아몬드/마름모 형태) + 내부 아이콘/이미지.
+    fill=rarity color variable.
+  layout:
+    sizing: fixed
+
+constraints: []
+usage: []
+
+dsl: |
+  # diamondSlot 내부에서 사용됨 — 직접 instance 생성하지 않음
+  # rarity 배경색 변경
+  U("I{slot};diamondBase", {fill:"$rarity/rare"})

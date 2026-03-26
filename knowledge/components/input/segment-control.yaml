@@ -1,0 +1,33 @@
+name: Segment Control
+description: >
+  세그먼트 컨트롤 (480x44). 4개 옵션 슬롯 가로 배치.
+  탭 전환 없이 같은 영역에서 뷰 필터링에 사용.
+category: input
+
+variants: []
+
+props:
+  fixed:
+    - name: options
+      type: string[]
+      description: 각 세그먼트 라벨 (최대 4개)
+  optional: []
+
+structure:
+  description: >
+    480x44 고정. 4개 세그먼트 버튼 균등 분할 (fill_container).
+    선택된 세그먼트는 강조 배경, 나머지는 투명.
+    cornerRadius:2, 전체 프레임 배경+stroke.
+  layout:
+    sizing: fixed
+  accessibility:
+    touchTarget: primary
+    minSize: 44
+
+constraints: []
+usage: []
+
+dsl: |
+  # Segment Control (51:376)
+  seg=I(parent, {type:"instance", ref:"Segment Control", name:"ViewFilter"})
+  # 각 옵션 라벨 오버라이드

@@ -1,0 +1,34 @@
+name: Promot Rating
+description: >
+  승급 등급 표시 (541:43775/541:44272). vertical/horizontal variant.
+  캐릭터/장비 승급 단계를 시각적으로 표시.
+category: data-display
+
+variants:
+  - name: "direction=Vertical"
+    description: 세로 방향 등급 표시
+    whenToUse: 세로 공간이 있는 레이아웃
+  - name: "direction=Horizontal"
+    description: 가로 방향 등급 표시
+    whenToUse: 가로 공간이 있는 레이아웃
+
+props:
+  fixed: []
+  optional: []
+
+structure:
+  description: >
+    HUG. 등급 마커(filled/empty) 배치.
+    Vertical=세로 배치, Horizontal=가로 배치.
+  layout:
+    sizing: hug
+
+constraints: []
+usage: []
+
+dsl: |
+  # Promot Rating — Horizontal (541:44272)
+  pr=I(parent, {type:"instance", ref:"Promot Rating/direction=Horizontal"})
+
+  # Promot Rating — Vertical (541:43775)
+  pr=I(parent, {type:"instance", ref:"Promot Rating/direction=Vertical"})

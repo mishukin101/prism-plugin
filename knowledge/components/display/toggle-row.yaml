@@ -1,0 +1,30 @@
+name: Toggle Row
+description: >
+  토글 행 (FIXED width x 48). 라벨 + Toggle 인스턴스.
+  space_between으로 양쪽 정렬. 설정 화면 항목에 사용.
+category: data-display
+
+variants: []
+
+props:
+  fixed:
+    - name: label
+      type: string
+      description: 설정 항목 이름
+  optional: []
+
+structure:
+  description: >
+    FIXED width x 48 고정 높이. 라벨(텍스트) + Toggle(인스턴스) 가로 배치.
+    layoutMode:horizontal, primaryAxisAlignItems:space_between, counterAxisAlignItems:center.
+  layout:
+    sizing: fixed_width_fixed_height
+
+constraints: []
+usage: []
+
+dsl: |
+  # Toggle Row
+  row=I(parent, {type:"instance", ref:"Toggle Row", name:"SoundRow"})
+  U("I{row};label", {content:"효과음"})
+  # Toggle은 내부 인스턴스 — swapComponent로 상태 변경

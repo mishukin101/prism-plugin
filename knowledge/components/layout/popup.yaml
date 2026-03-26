@@ -1,0 +1,33 @@
+name: Popup
+description: >
+  팝업 (51:225, FIXED 740 x HUG). header + body + footer 3단 구조.
+  확인/상세 정보 등 모달 팝업에 사용.
+category: layout
+
+variants: []
+
+props:
+  fixed:
+    - name: title
+      type: string
+      description: 팝업 헤더 제목
+  optional: []
+
+structure:
+  description: >
+    FIXED 740 x HUG. vertical 배치.
+    Header: 제목 + 닫기 버튼 (space_between).
+    Body: 콘텐츠 영역 (fill_container, HUG 높이).
+    Footer: 버튼 영역 (가로 배치, 우측 정렬 또는 균등 분할).
+    배경: 어두운 fill + stroke, cornerRadius:8.
+  layout:
+    sizing: fixed_width_hug_height
+
+constraints: []
+usage: []
+
+dsl: |
+  # Popup (51:225)
+  pop=I(parent, {type:"instance", ref:"Popup", name:"EnhancePopup"})
+  U("I{pop};title", {content:"강화 확인"})
+  # body, footer 내부 콘텐츠는 nested override

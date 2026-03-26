@@ -1,0 +1,31 @@
+name: Message Popup
+description: >
+  메시지 팝업 (51:269, FIXED 680 x HUG). body(메시지) + footer 2단 구조.
+  간단한 확인/경고 메시지에 사용. Header 없음.
+category: layout
+
+variants: []
+
+props:
+  fixed:
+    - name: message
+      type: string
+      description: 메시지 텍스트
+  optional: []
+
+structure:
+  description: >
+    FIXED 680 x HUG. vertical 배치.
+    Body: 메시지 텍스트 (중앙 정렬, padding).
+    Footer: 버튼 영역 (확인/취소).
+    배경: 어두운 fill + stroke, cornerRadius:8.
+  layout:
+    sizing: fixed_width_hug_height
+
+constraints: []
+usage: []
+
+dsl: |
+  # Message Popup (51:269)
+  msg=I(parent, {type:"instance", ref:"Message Popup", name:"ConfirmMsg"})
+  U("I{msg};message", {content:"정말 삭제하시겠습니까?"})

@@ -1,0 +1,41 @@
+name: iconTopTab
+description: >
+  아이콘 상단 탭 (80x65 고정). state=Active/Inactive 2개 variant.
+  텍스트 대신 아이콘으로 탭 표시. 개별 인스턴스로 프레임에 배치.
+category: navigation
+
+variants:
+  - name: "state=Active"
+    description: 활성 탭 (강조 아이콘 + 하단 인디케이터)
+    whenToUse: 현재 선택된 탭
+  - name: "state=Inactive"
+    description: 비활성 탭 (일반 아이콘)
+    whenToUse: 선택되지 않은 탭
+
+props:
+  fixed:
+    - name: icon
+      type: string
+      description: 탭 아이콘
+  optional: []
+
+structure:
+  description: >
+    80x65 고정. 아이콘(24x24) + 하단 인디케이터(Active만 표시).
+    수직 중앙 정렬.
+  layout:
+    sizing: fixed
+  accessibility:
+    touchTarget: primary
+    minSize: 44
+
+constraints: []
+usage:
+  - 아이콘 탭 바 구성: 프레임(FILL x 65, horizontal, space_between) + iconTopTab 인스턴스 N개
+
+dsl: |
+  # Active
+  tab=I(parent, {type:"instance", ref:"iconTopTab/state=Active", name:"IconTab1"})
+
+  # Inactive
+  tab=I(parent, {type:"instance", ref:"iconTopTab/state=Inactive", name:"IconTab2"})

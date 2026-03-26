@@ -1,0 +1,13 @@
+pattern,coreFantasy,emotionSequence,atmosphereRatio,decisionWeight,visualFocus,layoutHint
+confirmation-popup,결정의 무게 — 행동의 결과를 확인하고 확신을 갖는 순간,맥락 파악→결과 인지→결단,medium,high,대상과 결과 프리뷰,popup-overlay + result-preview
+enhancement-flow,성장 기대 — 자원을 투입하여 더 강해지는 기대와 긴장,기대→긴장→확신 또는 좌절,high,high,변화 대상(캐릭터/장비),character-focus(center) + before-after-panel
+gacha-reveal,운명과의 만남 — 결과가 공개되기 직전의 설렘,기대→서스펜스→환희 또는 아쉬움,very-high,none,공개되는 대상,full-bg + center-stage + sequential-reveal
+shop-panel,가능성의 탐색 — 무엇을 얻을 수 있는지 훑어보는 즐거움,탐색→비교→결정,low,medium,상품 진열,grid-panel + detail-sidebar
+inventory-grid,소유의 정리 — 내가 모은 것들을 통제하는 만족감,탐색→분류→선택,low,none,아이템 컬렉션,filter-bar + grid + detail-sidebar
+character-management,소유와 성장 — 내 캐릭터를 살피고 키우는 애착,감상→분석→계획,medium,none,캐릭터 아이덴티티,full-bg + character-focus(center/left) + ui-overlay
+battle-result,성과의 인정 — 전투 결과에 대한 보상과 피드백,긴장 해소→성과 확인→보상 획득,high,none,승패 결과와 보상,full-bg + mvp-character(center) + reward-overlay
+ranking-list,경쟁 위치 확인 — 나의 위치와 목표 거리 파악,탐색→자기 위치 인지→동기 부여,low,none,본인 순위,list + self-highlight
+skill-tree,경로 선택 — 성장 방향을 직접 설계하는 전략적 즐거움,탐색→비교→선택→투자,medium,high,현재 위치와 선택지,node-graph + detail-panel
+crafting,조합의 발견 — 재료를 합쳐 새로운 것을 만드는 창조감,재료 확인→조합 시도→결과 확인,medium,medium,결과물 프리뷰,material-grid + result-preview + flow-arrow
+result-reward,보상의 수확 — 노력의 대가를 하나씩 확인하는 쾌감,기대→순차 공개→만족,high,none,보상 아이템들,full-bg + sequential-reveal + reward-grid
+navigation-hub,세계의 관문 — 갈 수 있는 곳을 한눈에 파악하는 통제감,탐색→선택,low,none,이동 가능한 목적지,map-view OR card-grid

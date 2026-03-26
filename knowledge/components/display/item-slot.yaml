@@ -1,0 +1,59 @@
+name: itemSlot
+description: >
+  아이템 슬롯 (88x88). selected x activated 직교 variant (4개).
+  rarity 배경색은 내부 itemBase fill variable ($rarity/common~mythic).
+  오버레이는 item Info Overlay layer toggle (수량, 강화, 장착, 거래가능).
+category: data-display
+
+variants:
+  - name: "selected=false, activated=true"
+    description: 기본 활성
+    whenToUse: 아이템이 표시된 기본 상태
+  - name: "selected=false, activated=false"
+    description: 비활성 (Dim Overlay 50%)
+    whenToUse: 아이템 사용 불가
+  - name: "selected=true, activated=true"
+    description: 선택됨 (골드 stroke outside)
+    whenToUse: 플레이어가 아이템을 선택한 상태
+  - name: "selected=true, activated=false"
+    description: 선택+비활성
+    whenToUse: 선택된 상태에서 비활성 표시
+
+props:
+  fixed:
+    - name: selected
+      type: "true|false"
+      description: 선택 상태 (골드 stroke outside)
+    - name: activated
+      type: "true|false"
+      description: 활성/비활성 (false=dim overlay 50%)
+  optional: []
+
+structure:
+  description: >
+    88x88 고정. itemBase instance(fill=rarity variable)
+    + item Info Overlay instance(수량, 강화, 장착, 거래가능 — 기본 hidden)
+    + Dim Overlay(activated=false).
+    selected=true -> 골드 stroke outside.
+  layout:
+    sizing: fixed
+  accessibility:
+    touchTarget: primary
+    minSize: 64
+
+constraints: []
+usage: []
+
+dsl: |
+  # 기본 (활성, 미선택, Rare 등급)
+  slot=I(parent, {type:"instance", ref:"itemSlot/selected=false, activated=true"})
+  U("I{slot};537:42831", {fill:"$rarity/rare"})
+
+  # 오버레이 토글 (수량 + 강화 + 장착)
+  U("I{slot};541:43650;538:42860", {visible:true, content:"99"})    # 수량
+  U("I{slot};541:43650;538:42859", {visible:true, content:"+10"})   # 강화
+  U("I{slot};541:43650;538:42855", {visible:true})                  # 장착 E
+  U("I{slot};541:43650;538:42861", {visible:true})                  # 거래가능
+
+  # 선택 + 비활성
+  slot=I(parent, {type:"instance", ref:"itemSlot/selected=true, activated=false"})

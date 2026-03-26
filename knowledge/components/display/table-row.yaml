@@ -1,0 +1,40 @@
+name: Table Row
+description: >
+  테이블 행 (Header/Body). 컴포넌트 인스턴스가 아닌 프레임 기반 구성.
+  FILL 열로 테이블 구조를 직접 구축.
+category: data-display
+
+variants: []
+
+props:
+  fixed: []
+  optional: []
+
+structure:
+  description: >
+    프레임 기반 구성 (컴포넌트가 아님). FIXED width x HUG.
+    가로 배치, 각 셀은 fill_container로 균등 분할.
+    Header: 볼드 텍스트 + 배경색, Body: 일반 텍스트.
+    하단 stroke(구분선).
+  layout:
+    sizing: fixed_width_hug_height
+
+constraints:
+  - heuristic: COLUMN_ALIGNMENT
+    value: consistent
+    condition: hasVerticalSiblings
+    rationale: 테이블 열 정렬 일관성 필수
+
+usage:
+  - 직접 프레임으로 구성 (I() 인스턴스 생성이 아닌 F() 프레임 생성)
+
+dsl: |
+  # Header Row (프레임 구성)
+  hdr=F(table, {name:"HeaderRow", layoutMode:"horizontal", width:"fill_container", height:"hug", fill:"rgba(255,255,255,0.1)"})
+  F(hdr, {name:"Col1", width:"fill_container", height:"hug"})
+  T(hdr_col1, {content:"이름", textStyleId:"header"})
+
+  # Body Row (프레임 구성)
+  body=F(table, {name:"BodyRow", layoutMode:"horizontal", width:"fill_container", height:"hug"})
+  F(body, {name:"Col1", width:"fill_container", height:"hug"})
+  T(body_col1, {content:"미스릴 검", textStyleId:"body"})

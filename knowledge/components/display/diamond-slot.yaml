@@ -1,0 +1,53 @@
+name: diamondSlot
+description: >
+  다이아몬드 슬롯 (120x120). itemSlot과 유사하나 다이아몬드(마름모) 형태.
+  selected x activated 직교 variant (4개).
+  rarity 배경색은 내부 diamondBase fill variable.
+category: data-display
+
+variants:
+  - name: "selected=false, activated=true"
+    description: 기본 활성
+    whenToUse: 다이아몬드가 표시된 기본 상태
+  - name: "selected=false, activated=false"
+    description: 비활성 (Dim Overlay 50%)
+    whenToUse: 다이아몬드 사용 불가
+  - name: "selected=true, activated=true"
+    description: 선택됨 (골드 stroke outside)
+    whenToUse: 플레이어가 다이아몬드를 선택한 상태
+  - name: "selected=true, activated=false"
+    description: 선택+비활성
+    whenToUse: 선택된 상태에서 비활성 표시
+
+props:
+  fixed:
+    - name: selected
+      type: "true|false"
+      description: 선택 상태 (골드 stroke outside)
+    - name: activated
+      type: "true|false"
+      description: 활성/비활성 (false=dim overlay 50%)
+  optional: []
+
+structure:
+  description: >
+    120x120 고정. diamondBase instance(fill=rarity variable)
+    + diamond Info Overlay instance(기본 hidden)
+    + Dim Overlay(activated=false).
+    selected=true -> 골드 stroke outside.
+  layout:
+    sizing: fixed
+  accessibility:
+    touchTarget: primary
+    minSize: 64
+
+constraints: []
+usage: []
+
+dsl: |
+  # 기본 (활성, 미선택, Rare 등급)
+  slot=I(parent, {type:"instance", ref:"diamondSlot/selected=false, activated=true"})
+  U("I{slot};diamondBase", {fill:"$rarity/rare"})
+
+  # 선택 + 비활성
+  slot=I(parent, {type:"instance", ref:"diamondSlot/selected=true, activated=false"})

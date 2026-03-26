@@ -1,0 +1,47 @@
+name: iconSideTab
+description: >
+  아이콘 사이드 탭. state=Active/Inactive x position=Left/Right 직교 (4개 variant).
+  좌/우측 네비게이션에서 아이콘 탭으로 사용.
+category: navigation
+
+variants:
+  - name: "state=Active, position=Left"
+    description: 좌측 활성 (우측 인디케이터)
+    whenToUse: 좌측 패널에서 선택된 탭
+  - name: "state=Inactive, position=Left"
+    description: 좌측 비활성
+    whenToUse: 좌측 패널에서 비선택 탭
+  - name: "state=Active, position=Right"
+    description: 우측 활성 (좌측 인디케이터)
+    whenToUse: 우측 패널에서 선택된 탭
+  - name: "state=Inactive, position=Right"
+    description: 우측 비활성
+    whenToUse: 우측 패널에서 비선택 탭
+
+props:
+  fixed:
+    - name: icon
+      type: string
+      description: 탭 아이콘
+  optional: []
+
+structure:
+  description: >
+    아이콘(24x24) + 인디케이터 바.
+    position=Left -> 인디케이터 우측, position=Right -> 인디케이터 좌측.
+  layout:
+    sizing: fixed
+  accessibility:
+    touchTarget: primary
+    minSize: 44
+
+constraints: []
+usage:
+  - 아이콘 사이드 탭 바 구성: 프레임(vertical) + iconSideTab 인스턴스 N개
+
+dsl: |
+  # Left Active
+  tab=I(parent, {type:"instance", ref:"iconSideTab/state=Active, position=Left"})
+
+  # Right Inactive
+  tab=I(parent, {type:"instance", ref:"iconSideTab/state=Inactive, position=Right"})

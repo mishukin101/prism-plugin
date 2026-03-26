@@ -1,0 +1,24 @@
+name: diamond Info Overlay
+description: >
+  다이아몬드 슬롯 오버레이 (120x120). 다이아몬드 관련 정보 뱃지.
+  기본 hidden, LLM이 visible:true + content 오버라이드로 토글.
+category: data-display
+
+variants: []
+
+props:
+  fixed: []
+  optional: []
+
+structure:
+  description: >
+    120x120 고정. diamondSlot 내부에서 instance로 사용.
+    오버레이 요소 기본 hidden.
+  layout:
+    sizing: fixed
+
+constraints: []
+usage: []
+
+dsl: |
+  # diamondSlot 내부 — 직접 생성하지 않음

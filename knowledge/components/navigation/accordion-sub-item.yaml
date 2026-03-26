@@ -1,0 +1,43 @@
+name: Accordion Sub Item
+description: >
+  아코디언 하위 항목 (300x80 고정). state=Active/Inactive 2개 variant.
+  Accordion Header 아래에 배치되는 개별 항목.
+category: navigation
+
+variants:
+  - name: "state=Active"
+    description: 활성 항목 (강조 배경)
+    whenToUse: 현재 선택된 하위 항목
+  - name: "state=Inactive"
+    description: 비활성 항목
+    whenToUse: 선택되지 않은 하위 항목
+
+props:
+  fixed:
+    - name: label
+      type: string
+      description: 항목 라벨
+  optional: []
+
+structure:
+  description: >
+    300x80 고정. 라벨 텍스트, 좌측 들여쓰기(padding-left).
+    Active=강조 배경색.
+  layout:
+    sizing: fixed
+  accessibility:
+    touchTarget: primary
+    minSize: 44
+
+constraints: []
+usage:
+  - Accordion Header(Expanded) 아래에 세로 배치
+
+dsl: |
+  # Active
+  sub=I(parent, {type:"instance", ref:"Accordion Sub Item/state=Active", name:"SubItem1"})
+  U("I{sub};label", {content:"한손검"})
+
+  # Inactive
+  sub=I(parent, {type:"instance", ref:"Accordion Sub Item/state=Inactive", name:"SubItem2"})
+  U("I{sub};label", {content:"양손검"})

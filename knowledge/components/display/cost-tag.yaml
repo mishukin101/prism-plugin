@@ -1,0 +1,29 @@
+name: Cost Tag
+description: >
+  비용 태그 (535:42520/541:44137, HUG). 아이콘 + 가격 텍스트.
+  상점 아이템, 강화 비용 등 가격 표시에 사용.
+category: data-display
+
+variants: []
+
+props:
+  fixed:
+    - name: price
+      type: string
+      description: 가격 텍스트
+  optional: []
+
+structure:
+  description: >
+    HUG. 통화 아이콘(16x16~24x24) + 가격 텍스트 가로 배치.
+    itemSpacing:4, 수직 중앙 정렬.
+  layout:
+    sizing: hug
+
+constraints: []
+usage: []
+
+dsl: |
+  # Cost Tag (535:42520)
+  tag=I(parent, {type:"instance", ref:"Cost Tag", name:"Price"})
+  U("I{tag};price", {content:"1,500"})

@@ -1,0 +1,43 @@
+name: Progress Bar
+description: >
+  프로그레스 바 (300x8 고정). type=Gold/HP/MP 3개 variant.
+  색상으로 용도 구분. 경험치, 체력, 마나 등 게이지 표시.
+category: data-display
+
+variants:
+  - name: "type=Gold"
+    description: 골드 색상 프로그레스 바
+    whenToUse: 경험치, 골드 관련 게이지
+  - name: "type=HP"
+    description: 빨강/녹색 HP 바
+    whenToUse: 체력 게이지
+  - name: "type=MP"
+    description: 파랑 MP 바
+    whenToUse: 마나 게이지
+
+props:
+  fixed:
+    - name: type
+      type: "Gold|HP|MP"
+      description: 바 색상 타입
+  optional: []
+
+structure:
+  description: >
+    300x8 고정. 배경 트랙(전체 길이, 어두운 색) + 채움 트랙(현재 값, 타입별 색상).
+    cornerRadius:4 (pill).
+  layout:
+    sizing: fixed
+
+constraints: []
+usage: []
+
+dsl: |
+  # Gold Progress Bar
+  bar=I(parent, {type:"instance", ref:"Progress Bar/type=Gold", name:"ExpBar"})
+
+  # HP Bar
+  bar=I(parent, {type:"instance", ref:"Progress Bar/type=HP", name:"HpBar"})
+
+  # MP Bar
+  bar=I(parent, {type:"instance", ref:"Progress Bar/type=MP", name:"MpBar"})

@@ -1,0 +1,66 @@
+property,applicableTypes,valueType,description
+type,all,string,노드 타입 (frame/text/rectangle/ellipse/line/polygon/star/vector/component/instance)
+layout,"frame,component",string,Auto Layout 방향 (vertical/horizontal)
+padding,"frame,component","number|[t,r,b,l]",패딩
+gap,"frame,component",number,아이템 간격
+justifyContent,"frame,component",string,주축 정렬 (start/center/end/space_between)
+alignItems,"frame,component",string,교차축 정렬 (start/center/end)
+clip,"frame,component",boolean,콘텐츠 클리핑
+layoutWrap,"frame,component",string,줄바꿈 (wrap/no_wrap)
+counterAxisSpacing,"frame,component",number,줄바꿈 시 행 간격
+cornerRadius,"frame,component,rectangle","number|[tl,tr,br,bl]",모서리 라운드
+cornerSmoothing,"frame,component,rectangle",number,코너 스무딩 (0~1)
+fill,all,string,채우기 색상 (hex)
+stroke,all,object,스트로크 {color weight align}
+effect,all,object,이펙트 {type color offset spread}
+content,text,string,텍스트 내용 (text: 아님)
+fontSize,text,number,폰트 크기
+fontFamily,text,string,폰트 패밀리 (기본: Inter)
+fontWeight,text,string,폰트 굵기 (Regular/Bold 등)
+fontStyle,text,string,폰트 스타일 (Italic 등)
+textAlign,text,string,텍스트 수평 정렬 (left/center/right/justified)
+textAlignVertical,text,string,텍스트 수직 정렬 (top/center/bottom)
+letterSpacing,text,number,자간
+lineHeight,text,number,줄 높이
+textDecoration,text,string,데코레이션 (underline/strikethrough)
+textAutoResize,text,string,리사이즈 모드 (auto/width/height/none)
+textCase,text,string,텍스트 케이스 (upper/lower/title)
+paragraphSpacing,text,number,문단 간격
+paragraphIndent,text,number,문단 들여쓰기
+maxLines,text,number,최대 줄 수
+textTruncation,text,string,텍스트 잘림 (ending)
+hyperlink,text,string,하이퍼링크 URL
+underline,text,boolean,밑줄 (textDecoration 미설정 시)
+strikethrough,text,boolean,취소선 (textDecoration 미설정 시)
+textGrowth,text,string,텍스트 증가 방향 (textAutoResize 미설정 시)
+width,all,"number|string",너비 (숫자 또는 fill_container/fit_content)
+height,all,"number|string",높이
+x,all,number,X 좌표
+y,all,number,Y 좌표
+name,all,string,노드 이름
+opacity,all,number,불투명도 (0~1)
+rotation,all,number,회전 (도)
+visible,all,boolean,표시 여부
+locked,all,boolean,잠금
+blendMode,all,string,블렌드 모드
+constraints,all,object,제약조건 {horizontal vertical}
+layoutAlign,all,string,레이아웃 정렬 (STRETCH 등)
+layoutGrow,all,number,레이아웃 성장 비율
+layoutPositioning,all,string,위치 모드 (ABSOLUTE)
+layoutSizingHorizontal,"frame,component",string,수평 사이징 (FIXED/HUG/FILL)
+layoutSizingVertical,"frame,component",string,수직 사이징 (FIXED/HUG/FILL)
+ref,instance,string,컴포넌트 참조 (이름 또는 node ID)
+componentProperties,instance,object,컴포넌트 속성 오버라이드
+innerRadius,ellipse,number,내부 반지름
+startAngle,ellipse,number,시작 각도
+sweepAngle,ellipse,number,스윕 각도
+pointCount,"polygon,star",number,꼭짓점 수
+vectorPaths,vector,array,벡터 경로 데이터
+fillStyleId,all,string,Fill 스타일 참조
+strokeStyleId,all,string,Stroke 스타일 참조
+textStyleId,text,string,텍스트 스타일 참조
+effectStyleId,all,string,이펙트 스타일 참조
+maxWidth,"frame,component",number|null,최대 너비 제약 (null=제한 없음)
+minWidth,"frame,component",number,최소 너비 제약
+maxHeight,"frame,component",number|null,최대 높이 제약 (null=제한 없음)
+minHeight,"frame,component",number,최소 높이 제약

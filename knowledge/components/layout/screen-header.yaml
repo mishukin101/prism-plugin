@@ -1,0 +1,34 @@
+name: Screen Header
+description: >
+  화면 헤더 (51:207, FILL x 56). 뒤로가기 + 제목 + spacer + 재화 그룹 + 닫기.
+  모든 화면 상단에 배치되는 네비게이션 바.
+category: layout
+
+variants: []
+
+props:
+  fixed:
+    - name: title
+      type: string
+      description: 화면 제목
+  optional: []
+
+structure:
+  description: >
+    FILL x 56 고정 높이. 가로 배치, 수직 중앙 정렬.
+    [뒤로가기 Icon Button] + [제목 텍스트] + [Spacer fill_container]
+    + [Currency Display 그룹] + [닫기 Icon Button].
+    padding:[0,16,0,16].
+  layout:
+    sizing: fill_width_fixed_height
+  accessibility:
+    touchTarget: primary
+    minSize: 44
+
+constraints: []
+usage: []
+
+dsl: |
+  # Screen Header (51:207)
+  hdr=I(parent, {type:"instance", ref:"Screen Header", name:"Header"})
+  U("I{hdr};title", {content:"장비 강화"})

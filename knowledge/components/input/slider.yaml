@@ -1,0 +1,28 @@
+name: Slider
+description: >
+  슬라이더 (400x24). 트랙 + 핸들(thumb) 구조.
+  볼륨, 밝기 등 연속 값 조절에 사용.
+category: input
+
+variants: []
+
+props:
+  fixed: []
+  optional: []
+
+structure:
+  description: >
+    400x24 고정. 배경 트랙(전체 길이) + 채움 트랙(현재 값) + 핸들(thumb).
+    핸들은 트랙 위 중앙 정렬.
+  layout:
+    sizing: fixed
+  accessibility:
+    touchTarget: primary
+    minSize: 44
+
+constraints: []
+usage: []
+
+dsl: |
+  # Slider (51:385)
+  sl=I(parent, {type:"instance", ref:"Slider", name:"VolumeSlider"})

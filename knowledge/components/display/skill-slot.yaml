@@ -1,0 +1,61 @@
+name: skillSlot
+description: >
+  스킬 슬롯 (88x88). selected x activated 직교 variant (4개).
+  배경색은 내부 skillBase fill variable ($skill/normal, awakened, unique).
+  오버레이는 skill Info Overlay layer toggle (장착 E, 레벨업 +N).
+category: data-display
+
+variants:
+  - name: "selected=false, activated=true"
+    description: 기본 활성
+    whenToUse: 스킬이 사용 가능한 기본 상태
+  - name: "selected=false, activated=false"
+    description: 비활성 (Dim Overlay 50%)
+    whenToUse: 스킬이 잠겨있거나 사용 불가
+  - name: "selected=true, activated=true"
+    description: 선택됨 (골드 stroke outside)
+    whenToUse: 플레이어가 스킬을 선택한 상태
+  - name: "selected=true, activated=false"
+    description: 선택+비활성
+    whenToUse: 선택된 상태에서 비활성 표시
+
+props:
+  fixed:
+    - name: selected
+      type: "true|false"
+      description: 선택 상태 (골드 stroke outside)
+    - name: activated
+      type: "true|false"
+      description: 활성/비활성 (false=dim overlay 50%)
+  optional: []
+
+structure:
+  description: >
+    88x88 고정. skillBase instance(fill=배경색 variable)
+    + skill Info Overlay instance(장착 E + 레벨업 +N, 기본 hidden)
+    + Dim Overlay(activated=false일 때 표시).
+    selected=true -> 골드 stroke outside.
+  layout:
+    sizing: fixed
+  accessibility:
+    touchTarget: primary
+    minSize: 64
+
+constraints: []
+usage: []
+
+dsl: |
+  # 기본 (활성, 미선택, normal 배경)
+  slot=I(parent, {type:"instance", ref:"skillSlot/selected=false, activated=true"})
+  U("I{slot};540:43547", {fill:"$skill/normal"})
+
+  # 각성 + 선택됨
+  slot=I(parent, {type:"instance", ref:"skillSlot/selected=true, activated=true"})
+  U("I{slot};540:43557", {fill:"$skill/awakened"})
+
+  # 오버레이 토글 (장착 + 레벨업)
+  U("I{slot};540:43550;538:43283", {visible:true})
+  U("I{slot};540:43550;538:43191", {visible:true, content:"+3"})
+
+  # 비활성
+  slot=I(parent, {type:"instance", ref:"skillSlot/selected=false, activated=false"})

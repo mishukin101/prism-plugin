@@ -1,0 +1,25 @@
+name: Star Rating
+description: >
+  별점 표시 (535:42524, HUG). 별 아이콘 가로 배치.
+  등급, 평점 등 별 개수로 표현하는 평가 표시에 사용.
+category: data-display
+
+variants: []
+
+props:
+  fixed: []
+  optional: []
+
+structure:
+  description: >
+    HUG. 별 아이콘(filled/empty) 가로 배치.
+    itemSpacing:2. 채워진 별과 빈 별로 등급 표현.
+  layout:
+    sizing: hug
+
+constraints: []
+usage: []
+
+dsl: |
+  # Star Rating (535:42524)
+  stars=I(parent, {type:"instance", ref:"Star Rating", name:"ItemRating"})

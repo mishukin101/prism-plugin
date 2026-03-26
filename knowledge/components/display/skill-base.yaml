@@ -1,0 +1,34 @@
+name: skillBase
+description: >
+  스킬 배경 베이스 (88x88). fill 자체가 배경색 — $skill/normal, $skill/awakened, $skill/unique variable로 변경.
+  단독 사용하지 않고 skillSlot의 내부 instance로 사용.
+category: data-display
+
+variants: []
+
+props:
+  fixed:
+    - name: fill
+      type: variable
+      description: 배경색 ($skill/normal, $skill/awakened, $skill/unique)
+  optional: []
+
+structure:
+  description: >
+    88x88 고정. fill=배경색(variable) + icon/image instance(66x66).
+    rarity rect 없이 컴포넌트 fill 자체가 배경.
+  layout:
+    sizing: fixed
+  accessibility:
+    touchTarget: primary
+    minSize: 64
+
+constraints: []
+usage: []
+
+dsl: |
+  # skillSlot 내부에서 사용됨 — 직접 instance 생성하지 않음
+  # 배경색 변경은 skillSlot instance 내부의 skillBase fill 오버라이드
+  U("I{slot};540:43547", {fill:"$skill/normal"})
+  U("I{slot};540:43547", {fill:"$skill/awakened"})
+  U("I{slot};540:43547", {fill:"$skill/unique"})

@@ -1,0 +1,40 @@
+name: charBase
+description: >
+  캐릭터 카드 베이스 (136x185). fill 자체가 rarity 배경색 — $rarity/common~mythic variable.
+  단독 사용하지 않고 charSlot의 내부 instance로 사용.
+category: data-display
+
+variants:
+  - name: "selected=false, state=Filled"
+    description: 캐릭터 이미지 있는 기본 상태
+    whenToUse: 캐릭터가 채워진 슬롯
+  - name: "selected=false, state=Empty"
+    description: 빈 슬롯
+    whenToUse: 캐릭터가 없는 빈 슬롯
+  - name: "selected=true, state=Filled"
+    description: 선택된 채워진 슬롯
+    whenToUse: 선택된 캐릭터 슬롯
+  - name: "selected=true, state=Empty"
+    description: 선택된 빈 슬롯
+    whenToUse: 편성 가능 표시
+
+props:
+  fixed:
+    - name: fill
+      type: variable
+      description: rarity 배경색 ($rarity/common~mythic)
+  optional: []
+
+structure:
+  description: >
+    136x185 고정. fill=rarity color variable + icon/image(102x102).
+    selected=true -> 골드 stroke outside.
+  layout:
+    sizing: fixed
+
+constraints: []
+usage: []
+
+dsl: |
+  # charSlot 내부에서 사용됨
+  U("I{slot};541:43816", {fill:"$rarity/legendary"})

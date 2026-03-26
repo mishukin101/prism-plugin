@@ -1,0 +1,34 @@
+name: skill Info Overlay
+description: >
+  스킬 슬롯 오버레이 (88x88). 장착(E) + 레벨업(+N) 뱃지.
+  기본 hidden, LLM이 visible:true + content 오버라이드로 토글.
+category: data-display
+
+variants: []
+
+props:
+  fixed: []
+  optional:
+    - name: equippedVisible
+      type: boolean
+      description: 장착 뱃지 표시 여부
+    - name: infoContent
+      type: string
+      description: 레벨업 텍스트 (+1, +3 등)
+
+structure:
+  description: >
+    88x88 고정. Equipped Badge("E", 좌상, 기본 hidden)
+    + Info("+1", 우하, 기본 hidden).
+    skillSlot 내부에서 instance로 사용.
+  layout:
+    sizing: fixed
+
+constraints: []
+usage: []
+
+dsl: |
+  # skillSlot 내부 — 직접 생성하지 않음
+  # 오버레이 토글
+  U("I{slot};540:43550;538:43283", {visible:true})           # 장착 E 표시
+  U("I{slot};540:43550;538:43191", {visible:true, content:"+3"})  # 레벨업 표시

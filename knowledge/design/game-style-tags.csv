@@ -1,0 +1,33 @@
+tag,dimension,compatibleGenres,description,visualDirection
+dark-fantasy,genre,RPG,어둡고 무거운 판타지 세계관,어두운 배경(#0D-#1B 계열) + 골드/앰버 액센트 + 날카로운 모서리 + 텍스처 느낌의 테두리
+sci-fi,genre,FPS|SLG,공상과학 미래 세계관,네온 블루/시안 액센트 + 글래스모피즘 + 얇은 스트로크 + 모노스페이스 폰트
+anime-rpg,genre,RPG,애니메이션 스타일 RPG,밝은 그라디언트 + 둥근 모서리 + 파스텔 액센트 + 캐릭터 중심 레이아웃
+casual,genre,퍼즐|시뮬레이션,가벼운 캐주얼 게임,밝은 배경 + 큰 라운드 버튼 + 높은 채도 + 넉넉한 간격
+military,genre,FPS|SLG,군사/밀리터리 테마,올리브/카키 계열 + 각진 모서리 + 스텐실 폰트 + 거친 텍스처
+cyberpunk,genre,RPG|FPS,사이버펑크 네온 세계관,검정 바탕 + 핫핑크/네온퍼플 액센트 + 글리치 이펙트 + 기하학적 패턴
+gacha,mechanics,*,뽑기/소환 시스템,중앙 집중 연출 + 등급별 색상 강조 + 파티클/글로우 + 순차 공개 흐름
+enhancement,mechanics,*,강화/초월/각성 등 성장,before→after 비교 + 재료 슬롯 + 성공률 표시 + 결과 기대감 연출
+crafting,mechanics,*,제작/합성 시스템,재료 그리드 + 화살표/흐름선 + 결과물 프리뷰 + 레시피 목록
+inventory-grid,mechanics,*,인벤토리/아이템 관리,등간격 그리드 + 필터/정렬 바 + 아이템 상세 패널 + 등급 테두리
+skill-tree,mechanics,*,스킬트리/탈런트 시스템,노드 연결 구조 + 잠금/해금 시각화 + 경로 하이라이트 + 레벨 표시
+battle-result,mechanics,*,전투 결과/보상 화면,MVP 캐릭터 중앙 배치 + 보상 순차 공개 + 등급 배지 + 승/패 색상 대비
+ranking,mechanics,*,순위/리더보드,순위 번호 강조 + 상위 3위 차등 크기 + 본인 행 하이라이트 + 스크롤 리스트
+shop,mechanics,*,상점/구매 화면,상품 카드 그리드 + 가격 태그 + 할인 배지 + 추천/한정 강조
+dramatic,tone,*,극적이고 무게감 있는 연출,큰 타이포 + 높은 대비 + 글로우/이펙트 + 넉넉한 여백으로 시선 집중
+celebratory,tone,*,축하/성공 분위기,골드/밝은 액센트 + 파티클 영역 + 큰 아이콘 + 긍정적 색상(그린/골드)
+urgent,tone,*,긴급/경고 분위기,레드/오렌지 액센트 + 굵은 테두리 + 점멸 영역 + 짧은 메시지
+mysterious,tone,*,신비롭고 미지의 분위기,퍼플/딥블루 계열 + 안개/블러 이펙트 + 실루엣 + 점진적 공개
+serene,tone,*,차분하고 평화로운 분위기,저채도 + 넓은 여백 + 부드러운 그라디언트 + 얇은 선
+utilitarian,tone,*,실용적/기능 중심,최소 장식 + 밀도 높은 정보 + 작은 간격 + 모노톤
+endgame,contentType,*,엔드게임/최상위 콘텐츠,프리미엄 느낌 + 특별 테두리/이펙트 + 일반 UI보다 화려한 처리
+progression,contentType,*,성장/진행도 콘텐츠,프로그레스 바 + 단계 표시 + 현재 위치 강조 + 다음 목표 미리보기
+tutorial,contentType,*,튜토리얼/가이드,하이라이트 영역 + 화살표/말풍선 + 단계 인디케이터 + 간결한 텍스트
+social,contentType,*,소셜/커뮤니티 콘텐츠,아바타/프로필 + 리스트 중심 + 상태 인디케이터 + 액션 버튼
+monetization,contentType,*,과금/구매 유도 콘텐츠,프리미엄 색상(골드/퍼플) + 가치 강조 + 한정 타이머 + CTA 극대화
+glow-heavy,visual,*,글로우/발광 효과 중심,outer glow + inner shadow + 밝은 액센트 색상의 블러 확산
+card-layered,visual,*,카드 레이어 스타일,카드형 프레임 + 그림자 깊이 + 겹침 표현 + 라운드 코너
+gradient-dark,visual,*,어두운 그라디언트 배경,2~3색 어두운 그라디언트 + 미묘한 색상 변화 + 깊이감
+metallic-frame,visual,*,금속 테두리 장식,두꺼운 테두리 + 그라디언트 스트로크 + 코너 장식 + 리벳/볼트 느낌
+particle-accent,visual,*,파티클/입자 액센트,산란 효과 영역 + 작은 장식 요소 분포 + 반짝임 표현
+character-focus,layout,*,캐릭터 중심 화면 구성,전체 BG + 캐릭터 좌/우/중앙 포커스 + UI 오버레이. 캐릭터를 가리지 않는 투명/반투명 UI 패널
+full-screen-bg,layout,*,전체 화면 배경 구성,화면 전체가 배경(씬/일러스트)으로 구성. UI는 배경 위에 오버레이

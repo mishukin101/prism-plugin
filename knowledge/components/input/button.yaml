@@ -1,0 +1,61 @@
+name: Button
+description: >
+  탭/클릭 가능한 액션 버튼. HUG sizing — 라벨 길이에 맞춰 확장 (min:120, max:340).
+  variant × disabled 직교 property (6개). 부모 내에서 fill_container로 확장 가능.
+category: input
+
+variants:
+  - name: "variant=Primary, disabled=false"
+    description: 주요 CTA. 골드 stroke, 투명 배경
+    whenToUse: 화면의 주 행동 (제작, 강화, 구매)
+  - name: "variant=Secondary, disabled=false"
+    description: 보조 액션. 회색 fill+stroke
+    whenToUse: 취소, 닫기, 보조 행동
+  - name: "variant=Semantic, disabled=false"
+    description: 위험 강조. 빨강 fill+stroke
+    whenToUse: 삭제, 분해 등 비가역 행동
+  - name: "variant=Primary, disabled=true"
+    description: 비활성 Primary
+    whenToUse: 조건 미충족 시 주 행동 비활성
+  - name: "variant=Secondary, disabled=true"
+    description: 비활성 Secondary
+    whenToUse: 조건 미충족 시 보조 행동 비활성
+  - name: "variant=Semantic, disabled=true"
+    description: 비활성 Semantic
+    whenToUse: 비가역 행동 비활성
+
+props:
+  fixed:
+    - name: label
+      type: string
+      description: 버튼 라벨
+  optional: []
+
+structure:
+  description: >
+    HUG×HUG 프레임 + 중앙 정렬 라벨. padding:[9,24,9,24], cornerRadius:2.
+    높이 44px는 자식(라벨 26px + padding 18px)에서 도출.
+  layout:
+    sizing: hug
+  accessibility:
+    touchTarget: primary
+    minSize: 44
+
+constraints: []
+usage: []
+
+dsl: |
+  # Primary (Label ID: 51:95)
+  btn=I(parent, {type:"instance", ref:"variant=Primary, disabled=false", name:"CTA"})
+  U("I{btn};51:95", {content:"제작"})
+
+  # Secondary (Label ID: 51:97)
+  btn=I(parent, {type:"instance", ref:"variant=Secondary, disabled=false", name:"Cancel"})
+  U("I{btn};51:97", {content:"취소"})
+
+  # Semantic (Label ID: 272:1639)
+  btn=I(parent, {type:"instance", ref:"variant=Semantic, disabled=false", name:"Delete"})
+  U("I{btn};272:1639", {content:"삭제"})
+
+  # fill_container (부모 폭에 맞춤)
+  btn=I(parent, {type:"instance", ref:"variant=Primary, disabled=false", width:"fill_container"})

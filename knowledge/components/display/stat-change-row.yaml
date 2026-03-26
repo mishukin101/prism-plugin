@@ -1,0 +1,36 @@
+name: Stat Change Row
+description: >
+  스탯 변경 행 (FIXED width x HUG). 스탯 이름 + Stat Compare 인스턴스.
+  space_between으로 양쪽 정렬. 강화/장비 교체 결과 표시에 사용.
+category: data-display
+
+variants: []
+
+props:
+  fixed:
+    - name: statName
+      type: string
+      description: 스탯 이름
+  optional: []
+
+structure:
+  description: >
+    FIXED width x HUG. 스탯 이름(텍스트) + Stat Compare(인스턴스) 가로 배치.
+    layoutMode:horizontal, primaryAxisAlignItems:space_between, counterAxisAlignItems:center.
+  layout:
+    sizing: fixed_width_hug_height
+
+constraints:
+  - heuristic: COLUMN_ALIGNMENT
+    value: consistent
+    condition: hasVerticalSiblings
+    rationale: 세로 반복 시 스탯명-값 열 정렬 일관성
+
+usage: []
+
+dsl: |
+  # Stat Change Row
+  row=I(parent, {type:"instance", ref:"Stat Change Row", name:"AtkRow"})
+  U("I{row};statName", {content:"공격력"})
+  U("I{row};statCompare;before", {content:"120"})
+  U("I{row};statCompare;after", {content:"145"})

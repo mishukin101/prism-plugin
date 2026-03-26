@@ -1,0 +1,24 @@
+name: Circular Gauge
+description: >
+  원형 게이지 (200x200 고정). 원형 프로그레스 + 중앙 텍스트.
+  능력치 비율, 완성도 등 퍼센트 표시에 사용.
+category: data-display
+
+variants: []
+
+props:
+  fixed: []
+  optional: []
+
+structure:
+  description: >
+    200x200 고정. 원형 트랙(배경) + 원형 채움(현재 값) + 중앙 텍스트(퍼센트/수치).
+  layout:
+    sizing: fixed
+
+constraints: []
+usage: []
+
+dsl: |
+  # Circular Gauge
+  gauge=I(parent, {type:"instance", ref:"Circular Gauge", name:"CompletionGauge"})

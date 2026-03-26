@@ -1,0 +1,28 @@
+name: GP Tag
+description: >
+  GP 태그 (HUG). Cost Tag와 유사, GP(게임 포인트) 전용 아이콘 + 가격.
+category: data-display
+
+variants: []
+
+props:
+  fixed:
+    - name: price
+      type: string
+      description: GP 가격 텍스트
+  optional: []
+
+structure:
+  description: >
+    HUG. GP 아이콘 + 가격 텍스트 가로 배치.
+    itemSpacing:4, 수직 중앙 정렬.
+  layout:
+    sizing: hug
+
+constraints: []
+usage: []
+
+dsl: |
+  # GP Tag
+  tag=I(parent, {type:"instance", ref:"GP Tag", name:"GpPrice"})
+  U("I{tag};price", {content:"500"})

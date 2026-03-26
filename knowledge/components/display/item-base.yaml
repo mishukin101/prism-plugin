@@ -1,0 +1,51 @@
+name: itemBase
+description: >
+  아이템 배경 베이스 (88x88 Square). fill 자체가 rarity 배경색 — $rarity/common~mythic variable.
+  단독 사용하지 않고 itemSlot의 내부 instance로 사용.
+category: data-display
+
+variants:
+  - name: "selected=false, state=Filled"
+    description: 아이콘 있는 기본 상태
+    whenToUse: 아이템이 채워진 슬롯
+  - name: "selected=false, state=Empty"
+    description: 빈 슬롯
+    whenToUse: 아이템이 없는 빈 슬롯
+  - name: "selected=true, state=Filled"
+    description: 선택된 채워진 슬롯 (골드 stroke outside)
+    whenToUse: 선택된 아이템 슬롯
+  - name: "selected=true, state=Empty"
+    description: 선택된 빈 슬롯
+    whenToUse: 장착 가능 표시
+
+props:
+  fixed:
+    - name: fill
+      type: variable
+      description: rarity 배경색 ($rarity/common~mythic)
+    - name: selected
+      type: "true|false"
+      description: 선택 상태
+    - name: state
+      type: "Filled|Empty"
+      description: 아이템 유무
+  optional: []
+
+structure:
+  description: >
+    88x88 고정. fill=rarity color variable + icon/image(66x66).
+    selected=true -> 골드 stroke outside.
+    Empty -> 어두운 배경 + stroke만.
+  layout:
+    sizing: fixed
+  accessibility:
+    touchTarget: primary
+    minSize: 64
+
+constraints: []
+usage: []
+
+dsl: |
+  # itemSlot 내부에서 사용됨 — 직접 instance 생성하지 않음
+  # rarity 배경색 변경
+  U("I{slot};537:42831", {fill:"$rarity/rare"})

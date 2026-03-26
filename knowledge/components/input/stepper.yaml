@@ -1,0 +1,39 @@
+name: Stepper
+description: >
+  수량 조절 스테퍼 (414x48). MIN/−/Display/+/MAX 5개 요소 가로 배치.
+  아이템 수량 선택, 강화 횟수 등 숫자 입력에 사용.
+category: input
+
+variants: []
+
+props:
+  fixed:
+    - name: displayValue
+      type: string
+      description: 현재 수량 표시 텍스트
+  optional: []
+
+structure:
+  description: >
+    414x48 고정. MIN 버튼 + − 버튼 + Display(숫자) + + 버튼 + MAX 버튼.
+    가로 배치 space_between, 수직 중앙 정렬.
+    −/+ 버튼은 SIZE_SYMMETRY 적용 (동일 크기).
+    MIN/MAX 버튼도 SIZE_SYMMETRY 적용.
+  layout:
+    sizing: fixed
+  accessibility:
+    touchTarget: primary
+    minSize: 44
+
+constraints:
+  - heuristic: SIZE_SYMMETRY
+    value: "true"
+    condition: hasMirrorSibling
+    rationale: −/+ 동일 크기, MIN/MAX 동일 크기
+
+usage: []
+
+dsl: |
+  # Stepper (51:355)
+  stp=I(parent, {type:"instance", ref:"Stepper", name:"QuantityStepper"})
+  U("I{stp};51:356", {content:"1"})   # Display 숫자

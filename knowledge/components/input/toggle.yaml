@@ -1,0 +1,40 @@
+name: Toggle
+description: >
+  토글 스위치 (56x32 고정). state=Off/On 2개 variant.
+  설정 화면 등 on/off 바이너리 옵션에 사용.
+category: input
+
+variants:
+  - name: "state=Off"
+    description: 비활성 상태 (왼쪽 knob, 어두운 배경)
+    whenToUse: 기능이 꺼진 상태
+  - name: "state=On"
+    description: 활성 상태 (오른쪽 knob, 강조 배경)
+    whenToUse: 기능이 켜진 상태
+
+props:
+  fixed:
+    - name: state
+      type: "Off|On"
+      description: 토글 상태
+  optional: []
+
+structure:
+  description: >
+    56x32 고정. 트랙(배경) + knob(원형 핸들).
+    Off=knob 왼쪽+어두운 트랙, On=knob 오른쪽+강조 트랙.
+  layout:
+    sizing: fixed
+  accessibility:
+    touchTarget: primary
+    minSize: 44
+
+constraints: []
+usage: []
+
+dsl: |
+  # Off
+  tog=I(parent, {type:"instance", ref:"Toggle/state=Off", name:"SoundToggle"})
+
+  # On
+  tog=I(parent, {type:"instance", ref:"Toggle/state=On", name:"SoundToggle"})

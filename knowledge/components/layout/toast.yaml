@@ -1,0 +1,30 @@
+name: Toast
+description: >
+  토스트 메시지 (535:42537, HUG). 아이콘 + 메시지 텍스트.
+  일시적 알림 (아이템 획득, 작업 완료 등)에 사용.
+category: layout
+
+variants: []
+
+props:
+  fixed:
+    - name: message
+      type: string
+      description: 토스트 메시지
+  optional: []
+
+structure:
+  description: >
+    HUG. 아이콘(24x24) + 메시지 텍스트 가로 배치.
+    itemSpacing:8, 수직 중앙 정렬.
+    배경: 어두운 fill + cornerRadius:8, padding:[8,16,8,16].
+  layout:
+    sizing: hug
+
+constraints: []
+usage: []
+
+dsl: |
+  # Toast (535:42537)
+  toast=I(parent, {type:"instance", ref:"Toast", name:"ItemToast"})
+  U("I{toast};message", {content:"미스릴 광석 x3 획득"})

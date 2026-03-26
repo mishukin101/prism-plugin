@@ -1,0 +1,24 @@
+name: Notification Indicator
+description: >
+  알림 인디케이터 (16x15 고정). 빨간 점(dot).
+  탭, 메뉴 등에 새 알림 존재를 표시.
+category: data-display
+
+variants: []
+
+props:
+  fixed: []
+  optional: []
+
+structure:
+  description: >
+    16x15 고정. 빨간 원형 도트. 부모 요소 우상단에 겹쳐 배치.
+  layout:
+    sizing: fixed
+
+constraints: []
+usage: []
+
+dsl: |
+  # Notification Indicator
+  dot=I(parent, {type:"instance", ref:"Notification Indicator", name:"NewAlert"})

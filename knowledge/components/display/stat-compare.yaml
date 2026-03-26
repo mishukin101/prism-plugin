@@ -1,0 +1,34 @@
+name: Stat Compare
+description: >
+  스탯 비교 (HUGxHUG). Before + 화살표 + After 가로 배치.
+  장비 교체 시 스탯 변화 표시에 사용.
+category: data-display
+
+variants: []
+
+props:
+  fixed:
+    - name: before
+      type: string
+      description: 변경 전 값
+    - name: after
+      type: string
+      description: 변경 후 값
+  optional: []
+
+structure:
+  description: >
+    HUGxHUG. Before 텍스트 + 화살표(→) + After 텍스트 가로 배치.
+    itemSpacing:8, 수직 중앙 정렬.
+    After 값 색상: 증가=녹색, 감소=빨강.
+  layout:
+    sizing: hug
+
+constraints: []
+usage: []
+
+dsl: |
+  # Stat Compare
+  cmp=I(parent, {type:"instance", ref:"Stat Compare", name:"AtkCompare"})
+  U("I{cmp};before", {content:"120"})
+  U("I{cmp};after", {content:"145"})

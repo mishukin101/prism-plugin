@@ -1,0 +1,67 @@
+globalConstraints:
+  - heuristic: COLUMN_ALIGNMENT
+    value: consistent
+    condition: hasVerticalSiblings
+    rationale: 세로 반복 구조에서 동일 역할 값의 열 정렬 일관성
+  - heuristic: SPACING_DIFFERENTIATION
+    value: 1.5
+    condition: hasMultipleSections
+    rationale: 섹션 간 간격은 내부 간격의 최소 1.5배
+  - heuristic: BASELINE_ALIGNMENT
+    value: "true"
+    condition: hasRepeatedPairs
+    rationale: 라벨-값 쌍 반복 시 값 시작 위치 통일
+  - heuristic: SIZE_SYMMETRY
+    value: "true"
+    condition: hasMirrorSibling
+    rationale: 대칭 역할 요소(−/+, Cancel/Confirm)는 동일 크기
+  - heuristic: SCAN_DISTANCE_MAX
+    value: 500
+    condition: isLabelValuePair
+    rationale: 라벨-값 간 거리 최대 500px
+  - heuristic: ALIGN_ITEMS_DEFAULT
+    value: start
+    condition: hasChildrenWithDifferentHeight AND NOT isFillAbsorber
+    rationale: 높이 다른 요소의 수평 배치는 start
+  - heuristic: COLUMN_OPTIMIZATION
+    value: readability-first
+    condition: hasWrapLayout AND hasTextContent
+    rationale: wrap 열 수는 가독성 최적으로 결정
+  - heuristic: SIZE_DERIVATION_REQUIRED
+    value: ux-evidence
+    condition: hasMultiplePanels
+    rationale: 다중 패널 크기는 UX 원칙에서 도출
+
+universalRules:
+  - property: l10n.text
+    value: icon-replace
+    condition: isRepeatedFilter OR isTabLabel
+    rationale: 반복 필터/탭은 아이콘 대체
+  - property: l10n.text
+    value: truncate
+    condition: isSlotLabel OR isCardTitle
+    rationale: 슬롯/카드 이름은 말줄임
+  - property: l10n.text
+    value: wrap
+    condition: isDescription OR isTooltip
+    rationale: 설명/툴팁은 줄바꿈
+  - property: l10n.text
+    value: hug
+    condition: isButtonLabel
+    rationale: 버튼 라벨은 HUG
+  - property: l10n.text
+    value: NO fixed-width
+    condition: hasLocalizableText
+    rationale: 현지화 텍스트 고정 너비 금지
+  - property: textStyle
+    value: textStyleId
+    condition: hasTextContent
+    rationale: 텍스트는 textStyleId 사용 필수
+  - property: layout.ui-overlay
+    value: non-blocking
+    condition: hasCharacterFocus
+    rationale: UI가 캐릭터 포커스를 가리지 않음
+  - property: nav.maxDepth
+    value: "2"
+    condition: totalCollectionSize>=80
+    rationale: 네비게이션 깊이 최대 2단계

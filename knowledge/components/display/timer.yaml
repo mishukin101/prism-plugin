@@ -1,0 +1,29 @@
+name: Timer
+description: >
+  타이머 (535:42568, HUG). 아이콘 + 시간 텍스트.
+  남은 시간, 쿨다운 등 시간 표시에 사용.
+category: data-display
+
+variants: []
+
+props:
+  fixed:
+    - name: time
+      type: string
+      description: 시간 텍스트 (e.g. "02:30:00")
+  optional: []
+
+structure:
+  description: >
+    HUG. 시계 아이콘(16x16~24x24) + 시간 텍스트 가로 배치.
+    itemSpacing:4, 수직 중앙 정렬.
+  layout:
+    sizing: hug
+
+constraints: []
+usage: []
+
+dsl: |
+  # Timer (535:42568)
+  tmr=I(parent, {type:"instance", ref:"Timer", name:"CooldownTimer"})
+  U("I{tmr};time", {content:"02:30:00"})

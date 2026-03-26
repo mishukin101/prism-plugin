@@ -1,0 +1,35 @@
+name: Slot List Item
+description: >
+  슬롯 리스트 아이템 (HUGxHUG). slot(64x64) + 텍스트 정보(이름 + 수량) 가로 배치.
+  Wrap 그리드에서 사용 시 width FIXED 계산 필요.
+category: data-display
+
+variants: []
+
+props:
+  fixed:
+    - name: name
+      type: string
+      description: 아이템 이름
+    - name: count
+      type: string
+      description: 수량 텍스트
+  optional: []
+
+structure:
+  description: >
+    HUGxHUG. 슬롯 인스턴스(64x64) + 텍스트 영역(이름 + 수량, vertical) 가로 배치.
+    itemSpacing:12, 수직 중앙 정렬.
+    Wrap 그리드 내에서는 fill_container 불가 — 고정 너비 계산 필요.
+  layout:
+    sizing: hug
+
+constraints: []
+usage:
+  - Wrap 그리드에서 사용 시 width를 고정값으로 계산하여 설정
+
+dsl: |
+  # Slot List Item
+  item=I(parent, {type:"instance", ref:"Slot List Item", name:"MatItem"})
+  U("I{item};name", {content:"미스릴 광석"})
+  U("I{item};count", {content:"x12"})

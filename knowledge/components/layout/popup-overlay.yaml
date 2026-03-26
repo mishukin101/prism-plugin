@@ -1,0 +1,26 @@
+name: Popup Overlay
+description: >
+  팝업 오버레이 (51:280, 1920x1080). 반투명 검정 배경.
+  팝업 뒤에 배치하여 배경 dim 효과. 모든 팝업/모달에 필수.
+category: layout
+
+variants: []
+
+props:
+  fixed: []
+  optional: []
+
+structure:
+  description: >
+    1920x1080 고정. fill:"rgba(0,0,0,0.5)" 반투명 검정 배경.
+    팝업 컨테이너의 최하위 레이어로 배치.
+  layout:
+    sizing: fixed
+
+constraints: []
+usage:
+  - 모든 Popup, Message Popup 사용 시 Popup Overlay를 먼저 배치
+
+dsl: |
+  # Popup Overlay (51:280)
+  overlay=I(parent, {type:"instance", ref:"Popup Overlay", name:"Backdrop"})

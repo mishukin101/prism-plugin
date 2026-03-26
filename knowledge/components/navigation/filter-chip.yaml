@@ -1,0 +1,43 @@
+name: Filter Chip
+description: >
+  필터 칩 (180x48 고정). state=Default/Selected 2개 variant.
+  목록 필터링에 사용. 가로 나열하여 필터 바 구성.
+category: navigation
+
+variants:
+  - name: "state=Default"
+    description: 미선택 상태 (일반 배경+stroke)
+    whenToUse: 필터가 적용되지 않은 상태
+  - name: "state=Selected"
+    description: 선택 상태 (강조 배경)
+    whenToUse: 필터가 적용된 상태
+
+props:
+  fixed:
+    - name: label
+      type: string
+      description: 필터 라벨
+  optional: []
+
+structure:
+  description: >
+    180x48 고정. 라벨 텍스트 중앙 정렬. cornerRadius:24 (pill shape).
+    Selected=강조 fill, Default=투명+stroke.
+  layout:
+    sizing: fixed
+  accessibility:
+    touchTarget: primary
+    minSize: 44
+
+constraints: []
+usage:
+  - 필터 바 구성: 프레임(horizontal, gap:8) + Filter Chip 인스턴스 N개
+
+dsl: |
+  # Default
+  chip=I(parent, {type:"instance", ref:"Filter Chip/state=Default", name:"RarityFilter"})
+  U("I{chip};label", {content:"전체"})
+
+  # Selected
+  chip=I(parent, {type:"instance", ref:"Filter Chip/state=Selected", name:"RarityFilter"})
+  U("I{chip};label", {content:"레어"})

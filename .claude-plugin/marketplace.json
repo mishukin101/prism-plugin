@@ -1,0 +1,14 @@
+{
+  "name": "prism-local",
+  "owner": {
+    "name": "sheldon101"
+  },
+  "plugins": [
+    {
+      "name": "prism-plugin",
+      "description": "텍스트에서 게임 UI Prism DSL을 생성하는 플러그인",
+      "source": "./",
+      "category": "development"
+    }
+  ]
+}

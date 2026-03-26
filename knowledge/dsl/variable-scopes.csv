@@ -1,0 +1,23 @@
+scope,applicableTypes,description,example
+ALL_SCOPES,"COLOR,FLOAT,STRING,BOOLEAN",모든 속성에 바인딩 가능 (기본값),범용 토큰
+ALL_FILLS,COLOR,모든 fill 속성에 바인딩 가능,fill 전용 색상
+FRAME_FILL,COLOR,프레임/섹션 배경 fill,bg/primary
+SHAPE_FILL,COLOR,도형(rectangle/ellipse) fill,bg/slot
+TEXT_FILL,COLOR,텍스트 fill 색상,text/primary
+STROKE_COLOR,COLOR,스트로크(테두리) 색상,border/default
+EFFECT_COLOR,COLOR,이펙트(그림자/블러) 색상,overlay/bg
+TEXT_CONTENT,"FLOAT,STRING",텍스트 콘텐츠 바인딩,동적 텍스트
+CORNER_RADIUS,FLOAT,모서리 라운드 값,radius/default
+WIDTH_HEIGHT,FLOAT,너비/높이 치수,slot/base
+GAP,FLOAT,Auto Layout gap,space/4
+OPACITY,FLOAT,불투명도,투명도 제어
+STROKE_FLOAT,FLOAT,스트로크 두께(숫자),테두리 두께
+EFFECT_FLOAT,FLOAT,이펙트 수치(blur 등),그림자 크기
+FONT_SIZE,FLOAT,폰트 크기,font/md
+FONT_WEIGHT,FLOAT,폰트 굵기,weight 수치
+LINE_HEIGHT,FLOAT,줄 높이,줄간격
+LETTER_SPACING,FLOAT,자간,자간 제어
+PARAGRAPH_SPACING,FLOAT,문단 간격,문단 사이
+PARAGRAPH_INDENT,FLOAT,문단 들여쓰기,들여쓰기
+FONT_FAMILY,STRING,폰트 패밀리,NotoSansKR
+FONT_STYLE,STRING,폰트 스타일,Bold/Italic

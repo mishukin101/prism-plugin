@@ -1,0 +1,31 @@
+name: Icon Button
+description: >
+  아이콘 전용 버튼 (44x44 고정). 단일 아이콘, variant 없음.
+  뒤로가기, 닫기, 설정 등 아이콘만으로 기능이 명확한 액션에 사용.
+category: input
+
+variants: []
+
+props:
+  fixed:
+    - name: icon
+      type: string
+      description: 아이콘 이름 또는 이미지
+  optional: []
+
+structure:
+  description: >
+    44x44 고정 프레임. 중앙 정렬 아이콘(24x24).
+    터치 타겟 44px 보장.
+  layout:
+    sizing: fixed
+  accessibility:
+    touchTarget: primary
+    minSize: 44
+
+constraints: []
+usage: []
+
+dsl: |
+  # Icon Button (51:100)
+  btn=I(parent, {type:"instance", ref:"Icon Button", name:"CloseBtn"})

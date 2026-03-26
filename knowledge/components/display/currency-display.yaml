@@ -1,0 +1,29 @@
+name: Currency Display
+description: >
+  통화 표시 (HUGxHUG). 아이콘(32x32) + 값 텍스트 가로 배치.
+  골드, 다이아 등 재화 수량 표시에 사용.
+category: data-display
+
+variants: []
+
+props:
+  fixed:
+    - name: value
+      type: string
+      description: 재화 수량 텍스트
+  optional: []
+
+structure:
+  description: >
+    HUGxHUG. 통화 아이콘(32x32) + 값 텍스트 가로 배치.
+    itemSpacing:4, 수직 중앙 정렬.
+  layout:
+    sizing: hug
+
+constraints: []
+usage: []
+
+dsl: |
+  # Currency Display
+  cur=I(parent, {type:"instance", ref:"Currency Display", name:"Gold"})
+  U("I{cur};value", {content:"1,234,567"})

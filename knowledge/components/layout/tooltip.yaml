@@ -1,0 +1,30 @@
+name: Tooltip
+description: >
+  툴팁 (535:42557, FIXED 400 x HUG). 설명 텍스트 영역.
+  아이템/스킬 상세 설명, 도움말 등에 사용.
+category: layout
+
+variants: []
+
+props:
+  fixed:
+    - name: content
+      type: string
+      description: 툴팁 텍스트
+  optional: []
+
+structure:
+  description: >
+    FIXED 400 x HUG. 텍스트 영역 (줄바꿈 허용).
+    배경: 어두운 fill + stroke, cornerRadius:4.
+    padding:[12,16,12,16]. 화살표(pointer) 포함 가능.
+  layout:
+    sizing: fixed_width_hug_height
+
+constraints: []
+usage: []
+
+dsl: |
+  # Tooltip (535:42557)
+  tip=I(parent, {type:"instance", ref:"Tooltip", name:"SkillTooltip"})
+  U("I{tip};content", {content:"적에게 150%의 물리 데미지를 입힙니다."})

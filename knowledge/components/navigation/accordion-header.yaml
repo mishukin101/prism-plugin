@@ -1,0 +1,43 @@
+name: Accordion Header
+description: >
+  아코디언 헤더 (300x93 고정). state=Expanded/Collapsed 2개 variant.
+  접기/펼치기 토글. 클릭 시 하위 항목 표시/숨김.
+category: navigation
+
+variants:
+  - name: "state=Expanded"
+    description: 펼침 상태 (화살표 ↓, 하위 항목 표시)
+    whenToUse: 아코디언 섹션이 열린 상태
+  - name: "state=Collapsed"
+    description: 접힘 상태 (화살표 →, 하위 항목 숨김)
+    whenToUse: 아코디언 섹션이 닫힌 상태
+
+props:
+  fixed:
+    - name: label
+      type: string
+      description: 헤더 제목
+  optional: []
+
+structure:
+  description: >
+    300x93 고정. 라벨 텍스트 + 화살표 아이콘(Expanded=↓, Collapsed=→).
+    가로 배치 space_between, 수직 중앙 정렬, padding 좌우.
+  layout:
+    sizing: fixed
+  accessibility:
+    touchTarget: primary
+    minSize: 44
+
+constraints: []
+usage:
+  - Accordion Header + Accordion Sub Item으로 아코디언 메뉴 구성
+
+dsl: |
+  # Expanded
+  hdr=I(parent, {type:"instance", ref:"Accordion Header/state=Expanded", name:"Section1"})
+  U("I{hdr};label", {content:"무기"})
+
+  # Collapsed
+  hdr=I(parent, {type:"instance", ref:"Accordion Header/state=Collapsed", name:"Section2"})
+  U("I{hdr};label", {content:"방어구"})

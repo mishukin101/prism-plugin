@@ -1,0 +1,43 @@
+name: Checkbox
+description: >
+  체크박스 (HUG x 44 고정). state=Unchecked/Checked 2개 variant.
+  체크 아이콘 + 라벨 텍스트. 다중 선택 목록에 사용.
+category: input
+
+variants:
+  - name: "state=Unchecked"
+    description: 미선택 상태 (빈 박스)
+    whenToUse: 옵션이 선택되지 않은 상태
+  - name: "state=Checked"
+    description: 선택 상태 (체크 아이콘)
+    whenToUse: 옵션이 선택된 상태
+
+props:
+  fixed:
+    - name: state
+      type: "Unchecked|Checked"
+      description: 체크 상태
+    - name: label
+      type: string
+      description: 체크박스 라벨
+  optional: []
+
+structure:
+  description: >
+    HUG x 44 고정 높이. 체크 아이콘(24x24) + 라벨 텍스트 가로 배치.
+    itemSpacing:8, 수직 중앙 정렬.
+  layout:
+    sizing: hug_width_fixed_height
+  accessibility:
+    touchTarget: primary
+    minSize: 44
+
+constraints: []
+usage: []
+
+dsl: |
+  # Unchecked
+  cb=I(parent, {type:"instance", ref:"Checkbox/state=Unchecked", name:"AutoSell"})
+
+  # Checked
+  cb=I(parent, {type:"instance", ref:"Checkbox/state=Checked", name:"AutoSell"})

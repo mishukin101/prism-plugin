@@ -1,0 +1,29 @@
+name: Badge
+description: >
+  뱃지 (535:42518, HUG). 빨간 배경 + 텍스트.
+  알림 수, 레벨 등 숫자/텍스트 뱃지 표시에 사용.
+category: data-display
+
+variants: []
+
+props:
+  fixed:
+    - name: text
+      type: string
+      description: 뱃지 텍스트 (숫자 또는 짧은 문자열)
+  optional: []
+
+structure:
+  description: >
+    HUG. 빨간 fill + 흰 텍스트. cornerRadius로 pill 형태.
+    padding:[2,6,2,6]. 최소 너비 보장.
+  layout:
+    sizing: hug
+
+constraints: []
+usage: []
+
+dsl: |
+  # Badge (535:42518)
+  bdg=I(parent, {type:"instance", ref:"Badge", name:"NotifBadge"})
+  U("I{bdg};text", {content:"3"})

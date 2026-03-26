@@ -1,0 +1,23 @@
+name: char Info Overlay
+description: >
+  캐릭터 카드 오버레이 (136x185). 캐릭터 관련 정보 뱃지.
+  기본 hidden, LLM이 visible:true + content 오버라이드로 토글.
+category: data-display
+
+variants: []
+props:
+  fixed: []
+  optional: []
+
+structure:
+  description: >
+    136x185 고정. charSlot 내부에서 instance로 사용.
+    오버레이 요소 기본 hidden.
+  layout:
+    sizing: fixed
+
+constraints: []
+usage: []
+
+dsl: |
+  # charSlot 내부 — 직접 생성하지 않음

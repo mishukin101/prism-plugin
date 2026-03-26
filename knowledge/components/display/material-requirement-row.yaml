@@ -1,0 +1,34 @@
+name: Material Requirement Row
+description: >
+  재료 요구 행 (535:42541, HUG). 슬롯 + 이름 + 수량 가로 배치.
+  제작/강화 재료 목록에서 개별 재료 표시에 사용.
+category: data-display
+
+variants: []
+
+props:
+  fixed:
+    - name: name
+      type: string
+      description: 재료 이름
+    - name: count
+      type: string
+      description: 수량 텍스트 (현재/필요, e.g. "3/5")
+  optional: []
+
+structure:
+  description: >
+    HUG. 재료 슬롯(아이콘, 48x48~64x64) + 이름 텍스트 + 수량 텍스트 가로 배치.
+    itemSpacing:8, 수직 중앙 정렬.
+    수량 부족 시 빨간색 텍스트.
+  layout:
+    sizing: hug
+
+constraints: []
+usage: []
+
+dsl: |
+  # Material Requirement Row (535:42541)
+  mat=I(parent, {type:"instance", ref:"Material Requirement Row", name:"MatReq"})
+  U("I{mat};name", {content:"미스릴 광석"})
+  U("I{mat};count", {content:"3/5"})

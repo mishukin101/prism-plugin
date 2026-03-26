@@ -1,0 +1,43 @@
+name: Side Tab
+description: >
+  사이드 탭 (300x93 고정). state=Active/Inactive 2개 variant.
+  좌측 네비게이션 패널에서 개별 탭 인스턴스로 사용.
+category: navigation
+
+variants:
+  - name: "state=Active"
+    description: 활성 탭 (강조 배경 + 좌측 인디케이터)
+    whenToUse: 현재 선택된 사이드 탭
+  - name: "state=Inactive"
+    description: 비활성 탭 (일반 텍스트)
+    whenToUse: 선택되지 않은 사이드 탭
+
+props:
+  fixed:
+    - name: label
+      type: string
+      description: 탭 라벨
+  optional: []
+
+structure:
+  description: >
+    300x93 고정. 좌측 인디케이터 바(Active) + 라벨 텍스트.
+    수직 중앙 정렬, padding 좌우.
+  layout:
+    sizing: fixed
+  accessibility:
+    touchTarget: primary
+    minSize: 44
+
+constraints: []
+usage:
+  - 사이드 탭 바 구성: 프레임(300 x FILL, vertical) + Side Tab 인스턴스 N개
+
+dsl: |
+  # Active
+  tab=I(parent, {type:"instance", ref:"Side Tab/state=Active", name:"SideTab1"})
+  U("I{tab};label", {content:"스킬"})
+
+  # Inactive
+  tab=I(parent, {type:"instance", ref:"Side Tab/state=Inactive", name:"SideTab2"})
+  U("I{tab};label", {content:"장비"})

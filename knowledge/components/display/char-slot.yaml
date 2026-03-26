@@ -1,0 +1,50 @@
+name: charSlot
+description: >
+  캐릭터 카드 슬롯 (136x185). selected x activated 직교 variant (4개).
+  rarity 배경색은 내부 charBase fill variable ($rarity/common~mythic).
+  오버레이는 char Info Overlay layer toggle.
+category: data-display
+
+variants:
+  - name: "selected=false, activated=true"
+    description: 기본 활성
+    whenToUse: 캐릭터가 표시된 기본 상태
+  - name: "selected=false, activated=false"
+    description: 비활성 (Dim Overlay 50%)
+    whenToUse: 캐릭터 사용 불가
+  - name: "selected=true, activated=true"
+    description: 선택됨 (골드 stroke outside)
+    whenToUse: 캐릭터 선택 상태
+  - name: "selected=true, activated=false"
+    description: 선택+비활성
+    whenToUse: 선택된 상태에서 비활성 표시
+
+props:
+  fixed:
+    - name: selected
+      type: "true|false"
+      description: 선택 상태 (골드 stroke outside)
+    - name: activated
+      type: "true|false"
+      description: 활성/비활성 (false=dim overlay 50%)
+  optional: []
+
+structure:
+  description: >
+    136x185 고정. charBase instance(fill=rarity variable)
+    + char Info Overlay instance(기본 hidden)
+    + Dim Overlay(activated=false).
+    selected=true -> 골드 stroke outside.
+  layout:
+    sizing: fixed
+
+constraints: []
+usage: []
+
+dsl: |
+  # 기본 (활성, 미선택, Legendary 등급)
+  slot=I(parent, {type:"instance", ref:"charSlot/selected=false, activated=true"})
+  U("I{slot};541:43816", {fill:"$rarity/legendary"})
+
+  # 선택됨
+  slot=I(parent, {type:"instance", ref:"charSlot/selected=true, activated=true"})

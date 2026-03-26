@@ -1,0 +1,43 @@
+name: Top Tab
+description: >
+  상단 탭 개별 인스턴스 (132x62 고정). state=Active/Inactive 2개 variant.
+  바(bar) 컴포넌트가 아닌 개별 탭 — LLM이 프레임 컨테이너에 탭 인스턴스를 배치하여 탭 바를 구성.
+category: navigation
+
+variants:
+  - name: "state=Active"
+    description: 활성 탭 (강조 텍스트 + 하단 인디케이터)
+    whenToUse: 현재 선택된 탭
+  - name: "state=Inactive"
+    description: 비활성 탭 (일반 텍스트)
+    whenToUse: 선택되지 않은 탭
+
+props:
+  fixed:
+    - name: label
+      type: string
+      description: 탭 라벨
+  optional: []
+
+structure:
+  description: >
+    132x62 고정. 라벨 텍스트 + 하단 인디케이터(Active만 표시).
+    수직 중앙 정렬.
+  layout:
+    sizing: fixed
+  accessibility:
+    touchTarget: primary
+    minSize: 44
+
+constraints: []
+usage:
+  - 탭 바 구성: 프레임(FILL x 62, horizontal, space_between) + Top Tab 인스턴스 N개
+
+dsl: |
+  # Active
+  tab=I(parent, {type:"instance", ref:"Top Tab/state=Active", name:"Tab1"})
+  U("I{tab};label", {content:"장비"})
+
+  # Inactive
+  tab=I(parent, {type:"instance", ref:"Top Tab/state=Inactive", name:"Tab2"})
+  U("I{tab};label", {content:"소모품"})
